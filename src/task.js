@@ -39,26 +39,51 @@ hrs_form.addEventListener('submit', (e) => {
 })
 
 
-// task-3
-let n_form = document.querySelector('.number-form')
-let n_input = document.querySelector('.number-input')
-let n_show = document.querySelector('.number-result')
+// task-3  ---------- Scenario A: array ----------
+const numbers = [10, 20, 30, 40, 50];
+
+let a_form = document.querySelector('.array-form');
+let a_input = document.querySelector('.array-input');
+let a_show = document.querySelector('.array-result');
+let a_list = document.querySelector('.array-list');
+
+a_list.textContent = numbers.join(", ");       // show the array on the page
+
+function nextInArray(arr, num) {
+       let index = arr.indexOf(num);
+       if (index === -1) return "not in array";
+       if (index === arr.length - 1) return "no next number";
+       return arr[index + 1];
+}
+
+a_form.addEventListener('submit', (e) => {
+       e.preventDefault();
+       a_show.textContent = nextInArray(numbers, Number(a_input.value));
+       a_form.reset();
+});
+
+// task-3  ---------- Scenario B: single value ----------
+let n_form = document.querySelector('.number-form');
+let n_input = document.querySelector('.number-input');
+let n_show = document.querySelector('.number-result');
 
 n_form.addEventListener('submit', (e) => {
        e.preventDefault();
 
-       if (n_input.value <= 0) {
-              n_show.textContent = "enter positive num"
+       let n = Number(n_input.value);
+
+       if (n_input.value === "" || n <= 0) {
+              n_show.textContent = "enter positive num";
+       }
+       else if (Number.isInteger(n)) {
+              n_show.textContent = n + 1;                // 12 -> 13
        }
        else {
-              let n = Number(n_input.value);
-              let next_n = n + 1
-              n_show.textContent = next_n;
+              n_show.textContent = (n + 0.1).toFixed(1); // 12.3 -> 12.4
        }
 
-       n_form.reset()
-
-})
+       n_form.reset();
+});
 
 
 // task-4
@@ -114,20 +139,21 @@ bmi_frm.addEventListener('submit', (e) => {
 let arr_show = document.querySelector('.arr');
 let first_show = document.querySelector('.first');
 let last_show = document.querySelector('.last');
+let gen_btn = document.querySelector('.generate-btn');
 
-let nums = []
-for (let i = 0; i <= 5; i++) {
-       let r = Math.floor(Math.random() * 100);
-       nums.push(r)
+function generate_array() {
+       let nums = [];
+       for (let i = 0; i <= 5; i++) {
+              nums.push(Math.floor(Math.random() * 100));
+       }
+
+       arr_show.textContent = `the random array [ ${nums} ]`;
+       first_show.textContent = `FIRST VALUE:: ${nums[0]}`;
+       last_show.textContent = `LAST VALUE:: ${nums[nums.length - 1]}`;
 }
 
-function get_ends() {
-       first_show.textContent = `FIRST VALUE:: ${nums[0]}`
-       last_show.textContent = `LAST VALUE:: ${nums[nums.length - 1]}`
-}
-
-get_ends()
-arr_show.textContent = `the random array [ ${nums} ]`;
+generate_array();                                  //  when the page loads
+gen_btn.addEventListener('click', generate_array); // runs again on every click
 
 
 
@@ -138,8 +164,8 @@ let n3 = document.querySelector('.nan-03');
 let clr = document.querySelector('.clear');
 
 function do_sum() {
-       let sum = parseInt(n1.value) + parseInt(n2.value);
-       n3.value = sum;
+       let sum = parseFloat(n1.value) + parseFloat(n2.value);
+       n3.value = sum.toFixed(1);
 }
 
 n1.addEventListener('input', do_sum)
