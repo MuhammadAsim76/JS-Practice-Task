@@ -179,24 +179,29 @@
 
                 <div class="space-y-8 lg:col-span-3">
 
-                    <!-- Scenario A: array -->
                     <form class="array-form">
                         <h4 class="mb-1 font-semibold">A) Number in an array</h4>
-                        <p class="mb-3 text-sm text-slate-500 dark:text-slate-400">
-                            Array: <span class="array-list font-semibold text-emerald-500"></span>
-                        </p>
-                        <label class="mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300">Enter a
-                            number from
-                            the array</label>
-                        <input type="number" required placeholder="e.g. 20"
+
+                        <label class="mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300">
+                            Enter array (comma separated)
+                        </label>
+                        <input type="text" required placeholder="e.g. 10, 2, 4, 23, 5"
+                            class="array-values w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500">
+
+                        <label class="mb-1.5 mt-3 block text-sm font-medium text-slate-600 dark:text-slate-300">
+                            Target number
+                        </label>
+                        <input type="number" required placeholder="e.g. 4"
                             class="array-input w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder-slate-500">
+
                         <p
                             class="mt-4 flex items-center justify-between gap-3 rounded-xl bg-slate-100 px-4 py-3 text-sm text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                             Result <span class="array-result font-bold text-slate-900 dark:text-white">0</span>
                         </p>
                         <button
-                            class="mt-4 w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white transition hover:bg-emerald-500 hover:shadow-lg active:scale-95">Find
-                            next</button>
+                            class="mt-4 w-full rounded-xl bg-emerald-600 py-3 font-semibold text-white transition hover:bg-emerald-500 hover:shadow-lg active:scale-95">
+                            Find next
+                        </button>
                     </form>
 
                     <!-- Scenario B: single value -->

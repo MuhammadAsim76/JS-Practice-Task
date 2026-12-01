@@ -39,28 +39,29 @@ hrs_form.addEventListener('submit', (e) => {
 })
 
 
-// task-3  ---------- Scenario A: array ----------
-const numbers = [10, 20, 30, 40, 50];
+// task-3 ---------- Scenario A: array ----------
+const a_form = document.querySelector('.array-form');
+const a_values = document.querySelector('.array-values');
+const a_input = document.querySelector('.array-input');
+const a_show = document.querySelector('.array-result');
 
-let a_form = document.querySelector('.array-form');
-let a_input = document.querySelector('.array-input');
-let a_show = document.querySelector('.array-result');
-let a_list = document.querySelector('.array-list');
+a_values.value = localStorage.getItem('a_values') || '';
+a_input.value = localStorage.getItem('a_target') || '';
 
-a_list.textContent = numbers.join(", ");       // show the array on the page
-
-function nextInArray(arr, num) {
-       let index = arr.indexOf(num);
-       if (index === -1) return "not in array";
-       if (index === arr.length - 1) return "no next number";
-       return arr[index + 1];
-}
+a_values.addEventListener('input', () => localStorage.setItem('a_values', a_values.value));
+a_input.addEventListener('input', () => localStorage.setItem('a_target', a_input.value));
 
 a_form.addEventListener('submit', (e) => {
        e.preventDefault();
-       a_show.textContent = nextInArray(numbers, Number(a_input.value));
-       a_form.reset();
+
+       const arr = a_values.value.split(',').map(Number);   // "10, 2, 4" -> [10, 2, 4]
+       const i = arr.indexOf(Number(a_input.value));        // target ki position
+
+       if (i === -1) a_show.textContent = "not in array";
+       else if (i === arr.length - 1) a_show.textContent = "no next number";
+       else a_show.textContent = arr[i + 1];
 });
+
 
 // task-3  ---------- Scenario B: single value ----------
 let n_form = document.querySelector('.number-form');
@@ -81,8 +82,6 @@ n_form.addEventListener('submit', (e) => {
        else {
               n_show.textContent = (n + 0.1).toFixed(1); // 12.3 -> 12.4
        }
-
-       n_form.reset();
 });
 
 
